@@ -1,19 +1,11 @@
-import asyncio
+"""Convenience entry point for the SignalArc analysis CLI.
 
-from agents import Agent, Runner
+Prefer `python -m signalarc.analysis.cli` once the package is installed. This
+wrapper remains so the repository's original example filename still works.
+"""
 
-
-agent = Agent(
-    name="History Tutor",
-    instructions="You answer history questions clearly and concisely.",
-    model="gpt-4o-mini",
-)
-
-
-async def main():
-    result = await Runner.run(agent, "When did the Roman Empire fall?")
-    print(result.final_output)
+from signalarc.analysis.cli import main
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

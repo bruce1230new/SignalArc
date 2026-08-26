@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signalarc"
+version = "0.1.0"
+description = "Evidence-grounded stock movement analysis agent"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai-agents>=0.22,<0.23",
+    "pydantic>=2.13,<3",
+]
+
+[project.scripts]
+signalarc-analyze = "signalarc.analysis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

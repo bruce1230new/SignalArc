@@ -1,0 +1,58 @@
+{
+  "package_version": "evidence-package-v1",
+  "as_of": "2026-08-24T14:32:41Z",
+  "event": {
+    "event_id": "evt-demo-001",
+    "symbol": "APEX",
+    "company_name": "Apex Components Inc.",
+    "detected_at": "2026-08-24T14:32:10Z",
+    "session": "regular",
+    "price": 18.42,
+    "change_5m_pct": 8.7,
+    "change_day_pct": 21.4,
+    "relative_volume_tod": 6.8,
+    "dollar_volume": 42000000,
+    "distance_from_vwap_pct": 7.4,
+    "triggers": ["price_acceleration", "unusual_volume"],
+    "detector_version": "detector-v1"
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-release-001",
+      "event_id": "evt-demo-001",
+      "source_type": "press_release",
+      "publisher": "Apex Components Inc.",
+      "title": "Apex Components raises full-year revenue guidance",
+      "published_at": "2026-08-24T13:55:00Z",
+      "retrieved_at": "2026-08-24T14:32:22Z",
+      "url": "https://example.com/apex/raised-guidance",
+      "summary": "Apex raised full-year revenue guidance from $480-$500 million to $530-$550 million and cited stronger industrial demand.",
+      "verification_status": "verified",
+      "content_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "evidence_id": "ev-filing-001",
+      "event_id": "evt-demo-001",
+      "source_type": "sec_filing",
+      "publisher": "SEC",
+      "title": "Apex Components Form 8-K",
+      "published_at": "2026-08-24T14:01:00Z",
+      "retrieved_at": "2026-08-24T14:32:27Z",
+      "url": "https://example.com/sec/apex-8k",
+      "summary": "The Form 8-K includes the same updated full-year guidance disclosed in the company release.",
+      "verification_status": "verified",
+      "content_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "risk_assessment": {
+    "event_id": "evt-demo-001",
+    "liquidity_risk": "low",
+    "extension_risk": "high",
+    "dilution_risk": "low",
+    "manipulation_risk": "low",
+    "catalyst_status": "verified",
+    "flags": ["price_more_than_7pct_above_vwap"],
+    "ruleset_version": "risk-rules-v1"
+  }
+}
+
