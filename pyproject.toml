@@ -15,7 +15,7 @@ dependencies = [
 
 [project.scripts]
 signalarc-analyze = "signalarc.analysis.cli:main"
+signalarc-demo = "signalarc.demo.web:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-

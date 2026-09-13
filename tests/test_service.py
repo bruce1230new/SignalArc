@@ -28,10 +28,9 @@ class AnalysisServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(record.analysis, expected)
         self.assertTrue(record.validation.valid)
         self.assertEqual(record.model, "scripted-model")
-        self.assertEqual(record.prompt_version, "stock-analysis-v1")
+        self.assertEqual(record.prompt_version, "stock-analysis-v2")
         model.assert_complete()
 
 
 if __name__ == "__main__":
     unittest.main()
-
