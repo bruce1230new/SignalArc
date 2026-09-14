@@ -28,7 +28,7 @@ class AnalysisServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(record.analysis, expected)
         self.assertTrue(record.validation.valid)
         self.assertEqual(record.model, "scripted-model")
-        self.assertEqual(record.prompt_version, "stock-analysis-v2")
+        self.assertEqual(record.prompt_version, "stock-analysis-v3")
         model.assert_complete()
 
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 
 DEFAULT_MODEL = "gpt-5-nano"
-PROMPT_VERSION = "stock-analysis-v2"
+PROMPT_VERSION = "stock-analysis-v3"
 WORKFLOW_NAME = "SignalArc stock movement analysis"
 
 

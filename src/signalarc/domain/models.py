@@ -168,6 +168,7 @@ class StockAnalysis(StrictModel):
     confidence: float = Field(ge=0, le=1)
     catalyst: CatalystAnalysis
     claims: list[AnalysisClaim]
+    decision_process: list[AnalysisClaim] = Field(min_length=3, max_length=5)
     continuation_case: list[str]
     reversal_case: list[str]
     confirmation_signals: list[str]
@@ -198,4 +199,3 @@ class AnalysisRunRecord(StrictModel):
     validation: ValidationReport
 
     _generated_timezone_required = field_validator("generated_at")(_require_timezone)
-

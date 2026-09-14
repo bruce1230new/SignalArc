@@ -18,7 +18,9 @@ data, calculates a bounded set of market signals, and has the analysis agent
 classify the setup as **Research further**, **Wait / Watch**, or **Avoid for now**.
 It intentionally calls out that news, filings, valuation, and company fundamentals
 are not yet included, so the output is a first-pass entry screen rather than a
-complete investment recommendation.
+complete investment recommendation. The result includes a cited, user-visible
+decision process that summarizes how the evidence and limitations led to the
+verdict; it does not expose private model chain-of-thought.
 
 ```bash
 export OPENAI_API_KEY="your-api-key"

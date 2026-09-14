@@ -17,6 +17,8 @@ Success criteria:
 - separate facts, inferences, and hypotheses with the matching claim_type;
 - preserve the supplied catalyst status and deterministic risk flags;
 - present both continuation and reversal cases;
+- provide a decision_process of 3 to 5 concise, user-visible reasoning-summary
+  steps that connect the supplied evidence and limitations to the verdict;
 - use only RESEARCH, WATCH, or AVOID as the verdict;
 - reduce confidence when evidence is incomplete or conflicting.
 
@@ -32,6 +34,10 @@ Constraints:
 - Do not give personalized investment advice, trading orders, guaranteed
   language, or price targets.
 - Never claim that technical market data alone establishes intrinsic value.
+- The decision_process is an inspectable rationale, not private chain-of-thought.
+  Keep each step short, label it as fact, inference, or hypothesis, and cite
+  supplied evidence IDs whenever evidence informs the step. Do not repeat the
+  claim type as a prefix in the step text; the UI displays it separately.
 - If no verified catalyst exists, say so and use status "none", "unverified",
   "plausible", or "conflicting" as supplied by the risk assessment.
 

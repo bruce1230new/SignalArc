@@ -56,7 +56,8 @@ def validate_analysis(
         )
 
     cited_ids = set(analysis.catalyst.evidence_ids)
-    for claim in analysis.claims:
+    all_claims = [*analysis.claims, *analysis.decision_process]
+    for claim in all_claims:
         cited_ids.update(claim.evidence_ids)
         if claim.claim_type is ClaimType.FACT:
             for evidence_id in claim.evidence_ids:
@@ -88,7 +89,7 @@ def validate_analysis(
 
     text_fields = [
         analysis.catalyst.summary,
-        *(claim.text for claim in analysis.claims),
+        *(claim.text for claim in all_claims),
         *analysis.continuation_case,
         *analysis.reversal_case,
         *analysis.confirmation_signals,
@@ -103,4 +104,3 @@ def validate_analysis(
         )
 
     return ValidationReport(valid=not issues, issues=issues)
-

@@ -34,6 +34,23 @@ def valid_analysis() -> StockAnalysis:
                     "evidence_ids": ["ev-release-001"],
                 },
             ],
+            "decision_process": [
+                {
+                    "text": "The verified guidance increase improves the continuation case.",
+                    "claim_type": "inference",
+                    "evidence_ids": ["ev-release-001", "ev-filing-001"],
+                },
+                {
+                    "text": "The stock is extended from VWAP, increasing entry risk.",
+                    "claim_type": "inference",
+                    "evidence_ids": ["ev-release-001"],
+                },
+                {
+                    "text": "Balancing the catalyst against extension supports a WATCH verdict.",
+                    "claim_type": "inference",
+                    "evidence_ids": ["ev-release-001", "ev-filing-001"],
+                },
+            ],
             "continuation_case": ["Raised guidance changes expected revenue."],
             "reversal_case": ["The stock is extended from VWAP."],
             "confirmation_signals": ["Price holds VWAP on elevated dollar volume."],
@@ -71,7 +88,15 @@ class AnalysisValidationTests(unittest.TestCase):
         self.assertFalse(report.valid)
         self.assertIn("risk_flags_changed", {issue.code for issue in report.issues})
 
+    def test_rejects_unknown_evidence_in_decision_process(self) -> None:
+        analysis = valid_analysis()
+        analysis.decision_process[0].evidence_ids = ["ev-does-not-exist"]
+
+        report = validate_analysis(self.package, analysis)
+
+        self.assertFalse(report.valid)
+        self.assertIn("unknown_evidence_id", {issue.code for issue in report.issues})
+
 
 if __name__ == "__main__":
     unittest.main()
-
