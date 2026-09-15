@@ -25,6 +25,7 @@ class RiskLevel(StrEnum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+    UNKNOWN = "unknown"
 
 
 class CatalystStatus(StrEnum):
@@ -67,11 +68,11 @@ class MoverEvent(StrictModel):
     detected_at: datetime
     session: str = Field(default="regular", pattern=r"^(premarket|regular|after_hours)$")
     price: float = Field(gt=0)
-    change_5m_pct: float
+    change_5m_pct: float | None
     change_day_pct: float
-    relative_volume_tod: float = Field(ge=0)
+    relative_volume_tod: float | None = Field(ge=0)
     dollar_volume: float = Field(ge=0)
-    distance_from_vwap_pct: float
+    distance_from_vwap_pct: float | None
     triggers: list[str] = Field(min_length=1)
     detector_version: str = Field(min_length=1)
 

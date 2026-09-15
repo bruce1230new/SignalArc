@@ -88,7 +88,7 @@ def build_package_from_chart(symbol: str, chart: dict, source_url: str) -> Evide
     price = closes[-1]
     latest_volume = volumes[-1]
     avg_volume_20 = fmean(volumes[-21:-1]) if len(volumes) > 20 else fmean(volumes[:-1])
-    relative_volume = latest_volume / avg_volume_20 if avg_volume_20 else 0
+    relative_daily_volume = latest_volume / avg_volume_20 if avg_volume_20 else 0
     sma20 = fmean(closes[-20:])
     sma50 = fmean(closes[-50:]) if len(closes) >= 50 else None
     sma200 = fmean(closes[-200:]) if len(closes) >= 200 else None
@@ -98,7 +98,7 @@ def build_package_from_chart(symbol: str, chart: dict, source_url: str) -> Evide
         if volume_sum
         else sma20
     )
-    distance_from_vwap = (price / volume_weighted_20 - 1) * 100
+    distance_from_volume_weighted_20d_price = (price / volume_weighted_20 - 1) * 100
     daily_returns = [closes[index] / closes[index - 1] - 1 for index in range(1, len(closes))]
     annualized_volatility = pstdev(daily_returns[-60:]) * math.sqrt(252) * 100
     high_52w = max(closes)
@@ -120,12 +120,14 @@ def build_package_from_chart(symbol: str, chart: dict, source_url: str) -> Evide
         "currency": meta.get("currency", "USD"),
         "exchange": meta.get("exchangeName") or meta.get("fullExchangeName") or "unknown",
         "returns": returns,
-        "relative_volume_vs_20d": _round(relative_volume),
+        "relative_daily_volume_vs_20d": _round(relative_daily_volume),
         "average_daily_dollar_volume_20d": round(avg_volume_20 * price),
         "sma_20": _round(sma20),
         "sma_50": _round(sma50),
         "sma_200": _round(sma200),
-        "distance_from_20d_volume_weighted_price_pct": _round(distance_from_vwap),
+        "distance_from_20d_volume_weighted_price_pct": _round(
+            distance_from_volume_weighted_20d_price
+        ),
         "annualized_volatility_60d_pct": _round(annualized_volatility),
         "52_week_high": _round(high_52w),
         "52_week_low": _round(low_52w),
@@ -134,13 +136,17 @@ def build_package_from_chart(symbol: str, chart: dict, source_url: str) -> Evide
 
     dollar_volume = price * latest_volume
     liquidity_risk = "high" if dollar_volume < 5_000_000 else "medium" if dollar_volume < 25_000_000 else "low"
-    extension_risk = _risk_level(abs(distance_from_vwap), 5, 10)
+    extension_risk = _risk_level(abs(distance_from_volume_weighted_20d_price), 5, 10)
     manipulation_risk = "high" if price < 2 and dollar_volume < 5_000_000 else "medium" if price < 5 else "low"
-    flags = ["fundamentals_and_news_not_included"]
+    flags = [
+        "fundamentals_and_news_not_included",
+        "catalyst_not_assessed",
+        "dilution_not_assessed",
+    ]
     if liquidity_risk != "low":
         flags.append(f"liquidity_risk_{liquidity_risk}")
     if extension_risk != "low":
-        flags.append(f"price_extension_risk_{extension_risk}")
+        flags.append(f"price_extension_from_20d_volume_weighted_price_{extension_risk}")
     if manipulation_risk != "low":
         flags.append(f"manipulation_risk_{manipulation_risk}")
     if annualized_volatility >= 60:
@@ -159,7 +165,8 @@ def build_package_from_chart(symbol: str, chart: dict, source_url: str) -> Evide
         "Deterministically calculated daily-market snapshot: "
         + json.dumps(metrics, separators=(",", ":"), sort_keys=True)
         + ". This demo has no company fundamentals, valuation, filings, analyst estimates, "
-        "or current news; it cannot verify a catalyst or assess intrinsic value."
+        "or current news; it cannot assess dilution, determine whether a catalyst exists, "
+        "or assess intrinsic value."
     )
     content_hash = hashlib.sha256(summary.encode("utf-8")).hexdigest()
 
@@ -174,11 +181,11 @@ def build_package_from_chart(symbol: str, chart: dict, source_url: str) -> Evide
                 "detected_at": now,
                 "session": "regular",
                 "price": price,
-                "change_5m_pct": 0,
+                "change_5m_pct": None,
                 "change_day_pct": returns["1_day_pct"] or 0,
-                "relative_volume_tod": relative_volume,
+                "relative_volume_tod": None,
                 "dollar_volume": dollar_volume,
-                "distance_from_vwap_pct": distance_from_vwap,
+                "distance_from_vwap_pct": None,
                 "triggers": ["on_demand_entry_analysis"],
                 "detector_version": "on-demand-v1",
             },
@@ -201,9 +208,9 @@ def build_package_from_chart(symbol: str, chart: dict, source_url: str) -> Evide
                 "event_id": event_id,
                 "liquidity_risk": liquidity_risk,
                 "extension_risk": extension_risk,
-                "dilution_risk": "medium",
+                "dilution_risk": "unknown",
                 "manipulation_risk": manipulation_risk,
-                "catalyst_status": "none",
+                "catalyst_status": "unverified",
                 "flags": flags,
                 "ruleset_version": "entry-screen-v1",
             },
